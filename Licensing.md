@@ -14,7 +14,7 @@ This can cause confusion among those unfamiliar with the legalese, and most cont
 FSO's licence is generally pretty leniant for using libraries, so long as their license is compatable. Here are a number of common licences we've seen over the years:
 
 ## GPL
-The most restive of licences we've seen, our licence is not compatible with GPL since the original codebase is still property of Volition. This unfortunately means the libraries that only available under GPL cannot be used in FSO in any form.
+The most restive of licences we've seen, our licence is not compatible with GPL since the original codebase is still property of Volition. This unfortunately means the libraries that are only available under GPL cannot be used in FSO in any form.
 
 ## LGPL
 The second most restrictive of licences, but unlike the GPL we _can_ use it. If FSO dynamically links to a library (.so, .dll) licensed under LGPL it is then considered to be a "work that uses the Library," and is allowed under LGPL's mandates. Statically linking is also possible as we do provide the source code of FSO right here on GitHub.
@@ -22,7 +22,7 @@ The second most restrictive of licences, but unlike the GPL we _can_ use it. If 
 The drawback however is that the use of the library "must be prominently displayed" during FSO's run time. At the very least, it must be shown on the credits roll.
 
 ## BSD and MIT
-It should be possible to use libraries which are licensed under one of these two licences without restriction BSD has a few restrictions, but nothing that will notably us.
+It should be possible to use libraries which are licensed under one of these two licences without restriction. BSD has a few restrictions, but nothing that will notably affect us.
 
 #DISCLAIMER
 This document was written by coders and only exists to establish a set of guidelines. It is not legally binding or anything like that.
