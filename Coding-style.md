@@ -1,0 +1,1 @@
+Currently there is no universal coding style but if you change an existing file the existing style should be kept.
