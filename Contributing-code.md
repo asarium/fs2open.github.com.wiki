@@ -1,0 +1,1 @@
+To make sure proper code review takes place every change to the code base has to go through a GitHub pull request. That also applies to changes from developers with push access to the main repository.
