@@ -16,7 +16,8 @@ Trivia: We use 3 as the leading number to denote that this is the 3rd incarnatio
 
  Version | Date       | Major Features 
 :--------|:-----------|:---------------
- 3.7.4   | unreleased | SDL2.0 support on all platforms (TBC) 
+ 3.7.6   | unreleased | SDL2.0 support on all platforms (TBC) 
+ 3.7.4   | unreleased | Major graphics update including deferred lighting and shadows
  3.7.2   | 2015/04/24 | MediaVPs 2014 support 
 ||| Unstretched interface screens
 ||| Automatically non stretched HUD gauges and simpler modder options for placing HUD gauges
