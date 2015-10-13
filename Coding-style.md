@@ -12,4 +12,4 @@ Currently only the C++ language features supported by Visual Studio 2010 are all
 RTTI may be used to dynamically query the type of an object at runtime
 
 ### nullptr
-All new code should use a comparison with `nullptr` instead of `NULL` (or treating the pointer as a boolean); in other words, `if (ptr != nullptr)` is preferred to `if (ptr)`.
+All new code should use a comparison with `nullptr` instead of `NULL` (or treating the pointer as a boolean); in other words, `if (ptr != nullptr)` is preferred to `if (ptr != NULL)` or `if (ptr)`.
