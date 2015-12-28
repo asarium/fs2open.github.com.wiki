@@ -23,9 +23,7 @@ Trivia: We use 3 as the leading number to denote that this is the 3rd incarnatio
 ||| Automatically non stretched HUD gauges and simpler modder options for placing HUD gauges
 ||| Autospread and model point shields
 ||| WebUI based multiplayer standalone server (for non-Windows platforms)
- 3.7.0   | 2013/09/01 | New Flexible Pilot Save File Code
-|||* combines single/multi pilots
-|||* allows safe switching between unfinished campaigns
+ 3.7.0   | 2013/09/01 | New Flexible Pilot Save File Code (combines single/multi pilots & allows safe switching between unfinished campaigns)
  3.6.18  | 2013/03/01 | Fix for critical damage bug in 3.6.16
  3.6.16  | 2013/01/06 | Diaspora TC support
 ||| Performance Improvements (go_even_faster)
