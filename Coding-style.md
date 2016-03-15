@@ -5,6 +5,8 @@ Currently only the C++ language features supported by Visual Studio 2010 are all
 * `enum class`
 * range-based-for (foreach-loop)
 * variadic templates
+* `std::thread`
+* Non-static data member initializers
 
 ## Specific language features
 
