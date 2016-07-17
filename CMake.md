@@ -1,0 +1,16 @@
+_This is the preliminary documentation of the new CMake build system._
+
+This page will describe a few tasks that are different for the new CMake build system.
+
+# Adding new files to the project
+The source files for the project are usually specified in the `CMakeLists.txt` files which define how a target is built. For the `freespace2` and `fred2` targets the source files are specified inside the CMakeLists file where the `add_executable` function is called with the source files as the parameters. Typically this uses a CMake variable for storing the file names. If you want to add a file to these targets you need to add the filename to that variable. File names are always relative to the location of the `CMakeLists.txt` file.
+
+The `code` target is organized differently because it uses a lot of files. In the code directory there is a file called `source_groups.cmake` which contains multiple variables that store the file names. The special thing about this is that these variables are organized according to a folder structure (e.g. the files for the directory `ai` will be stored in the variable `file_root_ai`). This is used to create the folder structure inside IDEs such as Visual Studio. If you only want to add a file to an existing folder then you just need to find the right variable and add the file to it.
+
+If you want to add a new folder then you need to do three things:
+1. Add a variable with the right name and add the file names
+2. Add this variable to the `file_root` variable at the bottom of the file
+3. Add a `source_group` statement which specifies the folder path in IDEs. The syntax is pretty straight forward, just follow the already existing format.
+
+# Add new default files
+Default files are files that are embedded withing the executable so they don't need to exist in a mod. This is used for default table file or GLSL shaders. CMake changes how these files are handled and adds an automated process for including the files in the executable. All you need to do to add a new file is to place the file in `code/def_files` and add it to the `file_root_def_files_files` variable in `source_groups.cmake`. The CMake setup will automatically generate rules to include the content of that file in the executable.
