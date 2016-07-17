@@ -14,3 +14,6 @@ If you want to add a new folder then you need to do three things:
 
 # Add new default files
 Default files are files that are embedded withing the executable so they don't need to exist in a mod. This is used for default table file or GLSL shaders. CMake changes how these files are handled and adds an automated process for including the files in the executable. All you need to do to add a new file is to place the file in `code/def_files` and add it to the `file_root_def_files_files` variable in `source_groups.cmake`. The CMake setup will automatically generate rules to include the content of that file in the executable.
+
+# Debugging with Visual Studio
+Previously it was necessary to change which executable was debugged when using Visual Studio. Now you don't need to do that anymore because the default configuration will use the compiled binary directly. For this to work properly you need to set the `FSO_FREESPACE_PATH` CMake variable to the path of the directly where your FreeSpace root is located.
