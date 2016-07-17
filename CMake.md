@@ -23,3 +23,19 @@ Adding external libraries is easier than it was before but the exact procedure d
 
 # Add DLLs on Windows
 On Windows it's necessary to copy used DLLs to the binary so they can be found when the executable is run. To automate this task you should use the `add_target_copy_files` function which accepts multiple paths to files that will be copies to the executable when it is built. This also adds install tasks which will be used when the `INSTALL` target is built. This will be used by the nightly and release scripts to build the final distribution packages without having to specify those rules twice.
+
+# Changing compilation options
+There are multiple files in the `cmake` which affect how the source files are compiled.
+
+The compilation options are separated into platform and compiler options. Platform options are specified in the `platform-*.cmake` files. These options apply to the whole platform and not just a compiler for that platform. This includes libraries that need to be linked to the executable or special compiler definitions. Those libraries should be linked with the interface library `platform` which will then be linked with the FSO targets.
+
+The `toolchain-*.cmake` files contain rules for a family of compilers (e.g. Clang or GCC). This is the place where the actual options should be specified. If a flag may not be supported by all versions of a compiler you can use the `CHECK_CXX_COMPILER_FLAG()` function to check if the flag is supported. If a compiler needs special libraries or definitions then those should be specified using the `compiler` interface target.
+
+# Setting the project version
+The file `cmake/version.cmake` contains the default version numbers. These can be overwritten when configuring the project. For the revision there are two options:
+1. `FSO_VERSION_REVISION_STR` will specify a generic string for the revision, this can be set to the git hash.
+2. `FSO_VERSION_REVISION` requires an integer and can be set to the CI build number or the nightly build number.
+These version information will be used to set the name of the executable and also change a few things in the Windows resource files so the generated executables have the right version properties.
+
+# Detecting compiler features and version
+CMake provides a way of creating a header file that can be used for detecting which compiler is in use, what version of the compiler it is and what C++11 features is supports. This header is written to `<BUILD_DIR>/generated_source/scp_compiler_detection.h`
