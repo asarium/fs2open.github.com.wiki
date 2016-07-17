@@ -17,3 +17,9 @@ Default files are files that are embedded withing the executable so they don't n
 
 # Debugging with Visual Studio
 Previously it was necessary to change which executable was debugged when using Visual Studio. Now you don't need to do that anymore because the default configuration will use the compiled binary directly. For this to work properly you need to set the `FSO_FREESPACE_PATH` CMake variable to the path of the directly where your FreeSpace root is located.
+
+# Add new external library
+Adding external libraries is easier than it was before but the exact procedure depends on the library. Take a look at the existing setups in the `lib` directory.
+
+# Add DLLs on Windows
+On Windows it's necessary to copy used DLLs to the binary so they can be found when the executable is run. To automate this task you should use the `add_target_copy_files` function which accepts multiple paths to files that will be copies to the executable when it is built. This also adds install tasks which will be used when the `INSTALL` target is built. This will be used by the nightly and release scripts to build the final distribution packages without having to specify those rules twice.
